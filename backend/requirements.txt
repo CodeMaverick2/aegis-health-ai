@@ -12,6 +12,7 @@ anthropic==0.42.0          # Claude (Anthropic) — paid
 google-genai>=1.10.0       # Gemini (Google)   — FREE tier available ← recommended for demo
 openai>=1.50.0             # GPT (OpenAI)      — paid
 
+psycopg2-binary==2.9.10      # PostgreSQL driver (Render/production)
 scikit-learn==1.6.1
 numpy==2.2.1
 joblib==1.4.2
