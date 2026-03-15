@@ -1,0 +1,40 @@
+services:
+
+  # ── Backend ───────────────────────────────────────────────────────────────
+  # Exposed at: http://localhost:8000   (API)
+  # Docs at:    http://localhost:8000/docs
+  backend:
+    build:
+      context: .                        # root context so scripts/ is accessible
+      dockerfile: backend/Dockerfile
+    env_file: ./backend/.env
+    environment:
+      - DATABASE_URL=sqlite:////data/aegis.db
+    volumes:
+      - db_data:/data                   # persist SQLite across restarts
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  # ── Frontend ──────────────────────────────────────────────────────────────
+  # Live at: http://localhost:3000
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db_data:

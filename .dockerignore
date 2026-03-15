@@ -1,0 +1,11 @@
+# Used by the backend Docker build (context = project root)
+backend/venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/**/__pycache__/
+backend/.env
+backend/aegis.db
+frontend/
+.git/
+*.md
+PLAN.md
