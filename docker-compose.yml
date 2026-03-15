@@ -5,8 +5,8 @@ services:
   # Docs at:    http://localhost:8000/docs
   backend:
     build:
-      context: .                        # root context so scripts/ is accessible
-      dockerfile: backend/Dockerfile
+      context: ./backend
+      dockerfile: Dockerfile
     env_file: ./backend/.env
     environment:
       - DATABASE_URL=sqlite:////data/aegis.db

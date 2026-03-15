@@ -1,9 +1,7 @@
-backend/venv/
-backend/__pycache__/
-backend/**/*.pyc
-backend/.env
-backend/aegis.db
-frontend/
-frontend/node_modules/
-.git/
-*.md
+venv/
+__pycache__/
+**/*.pyc
+**/__pycache__/
+.env
+aegis.db
+*.egg-info/
